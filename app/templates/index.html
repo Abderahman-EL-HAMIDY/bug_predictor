@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bug Risk Prediction</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-content">
+          <h1>Bug Risk Prediction</h1>
+          <p>Analyze your code for potential bugs using machine learning</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="tabs">
+          <button class="tab active" data-tab="code">
+            <span class="tab-icon">📝</span>
+            <span>Paste Code</span>
+          </button>
+          <button class="tab" data-tab="file">
+            <span class="tab-icon">📁</span>
+            <span>Upload File</span>
+          </button>
+          <button class="tab" data-tab="git">
+            <span class="tab-icon">🔗</span>
+            <span>Git Repository</span>
+          </button>
+        </div>
+
+        <form id="predict-form">
+          <!-- Code Tab -->
+          <div class="tab-content active" id="code-tab">
+            <div class="input-group">
+              <label for="code_text">Python Code</label>
+              <textarea
+                id="code_text"
+                name="code_text"
+                rows="12"
+                placeholder="def example():&#10;    # Paste your Python code here&#10;    pass"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Analyze Code</button>
+          </div>
+
+          <!-- File Tab -->
+          <div class="tab-content" id="file-tab">
+            <div class="input-group">
+              <label>Python File (.py)</label>
+              <div class="file-input-wrapper">
+                <input
+                  type="file"
+                  id="code_file"
+                  name="code_file"
+                  accept=".py"
+                />
+                <label for="code_file" class="file-input-label">
+                  <span class="file-icon">📄</span>
+                  <span>Choose a file or drag it here</span>
+                </label>
+              </div>
+              <div class="file-name" id="file-name"></div>
+            </div>
+            <button type="submit" class="btn-primary">Analyze File</button>
+          </div>
+
+          <!-- Git Tab -->
+          <div class="tab-content" id="git-tab">
+            <div class="input-group">
+              <label for="git_url">Repository URL</label>
+              <input
+                type="text"
+                id="git_url"
+                name="git_url"
+                placeholder="https://github.com/username/repository.git"
+              />
+            </div>
+            <button type="submit" class="btn-primary">
+              Analyze Repository
+            </button>
+          </div>
+        </form>
+
+        <div class="loader" id="loader">
+          <div class="spinner"></div>
+          <p>Analyzing code...</p>
+        </div>
+
+        <div class="error" id="error"></div>
+
+        <div class="result" id="result">
+          <h3>Analysis Results</h3>
+          <div id="risk-output"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
